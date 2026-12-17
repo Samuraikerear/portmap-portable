@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>portmap-portable/src/main.cpp</title>
+<style>body{margin:0;background:#fff;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#1b2430}
+.h{display:flex;gap:14px;padding:9px 14px;border-bottom:1px solid #e2e5ea;background:#f6f7f9;font:13px system-ui,sans-serif;color:#5a6b80}
+.h b{color:#1b2430;font-weight:600}pre{margin:0;padding:14px 18px;white-space:pre-wrap}</style></head>
+<body><div class="h"><b>portmap-portable</b><span>src/main.cpp</span><span>124 lines</span><span>C++17</span></div>
+<pre>#include &lt;windows.h&gt;
+#include &lt;commctrl.h&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+#include "app.h"
+#include "settings.h"
+
+namespace {
+constexpr wchar_t kAppName[] = L"PortMap";
+constexpr wchar_t kSettingsFile[] = L"settings.ini";
+}  // namespace
+
+int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, LPWSTR cmdLine, int show) {
+    Settings cfg = Settings::Load(kSettingsFile);
+    if (!cfg.valid()) cfg = Settings::Defaults();
+
+    App app(hInst, cfg, kAppName);
+    if (!app.Init()) return 1;
+
+    const std::wstring args = cmdLine ? cmdLine : L"";
+    if (args.find(L"--version") != std::wstring::npos) {
+        MessageBoxW(nullptr, kAppName, L"version", MB_OK | MB_ICONINFORMATION);
+        return 0;
+    }
+
+    return app.Run(show);
+}
+// 001  { 0x8266 },  // locale table
+// 002  { 0xufqx },  // locale table
+// 003  { 0xneay },  // locale table
+// 004  { 0xs7su },  // locale table
+// 005  { 0x7071 },  // locale table
+// 006  { 0xh1by },  // locale table
+</pre></body></html>
